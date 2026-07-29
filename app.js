@@ -113,57 +113,57 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
-});
 
-// --- About Gallery Image Switcher ---
-// Placed in global window scope for direct onclick bindings in HTML
-window.changeAboutImage = function(clickedThumb) {
-    const mainImg = document.getElementById("about-gallery-display");
-    if (!mainImg || !clickedThumb) return;
-
-    // Set src of main display to the clicked thumb src
-    mainImg.src = clickedThumb.src;
-
-    // Toggle active class in thumbs list
-    const thumbs = document.querySelectorAll(".gallery-thumbs .thumb");
-    thumbs.forEach(t => t.classList.remove("active"));
-    clickedThumb.classList.add("active");
-};
-
-// --- Custom Lightbox Modal logic ---
-// Placed in global window scope for onclick bindings in HTML
-window.openLightbox = function(imageSrc) {
-    const modal = document.getElementById("lightbox-modal");
-    const modalImg = document.getElementById("lightbox-img");
+    // --- Custom Lightbox Modal logic ---
+    window.openLightbox = function(imageSrc) {
+        const modal = document.getElementById("lightbox-modal");
+        const modalImg = document.getElementById("lightbox-img");
     
-    if (modal && modalImg) {
-        modal.classList.remove("hidden");
-        modalImg.src = imageSrc;
-        // Prevent body scroll when lightbox is open
-        document.body.style.overflow = "hidden";
-    }
-};
+        if (modal && modalImg) {
+            modal.classList.remove("hidden");
+            modalImg.src = imageSrc;
+            // Prevent body scroll when lightbox is open
+            document.body.style.overflow = "hidden";
+        }
+    };
 
-window.closeLightbox = function() {
-    const modal = document.getElementById("lightbox-modal");
-    if (modal) {
-        modal.classList.add("hidden");
-        // Re-enable body scroll
-        document.body.style.overflow = "auto";
-    }
-};
+    window.closeLightbox = function() {
+        const modal = document.getElementById("lightbox-modal");
+        if (modal) {
+            modal.classList.add("hidden");
+            // Re-enable body scroll
+            document.body.style.overflow = "auto";
+        }
+    };
 
-// Close lightbox with Escape key
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        window.closeLightbox();
-    }
-});
-
-// Dynamically apply Lightbox to classes gallery-photo, plan-image, about-gallery-display
-document.querySelectorAll(".gallery-photo, .plan-image, #about-gallery-display").forEach(img => {
-    img.style.cursor = "pointer";
-    img.addEventListener("click", () => {
-        openLightbox(img.src);
+    // Dynamically apply Lightbox to classes gallery-photo, plan-image, about-gallery-display
+    document.querySelectorAll(".gallery-photo, .plan-image, #about-gallery-display").forEach(img => {
+        img.style.cursor = "pointer";
+        img.addEventListener("click", () => {
+            openLightbox(img.src);
+        });
     });
+
+    // Close lightbox with Escape key
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            window.closeLightbox();
+        }
+    });
+
+    // About Gallery Switcher
+    const aboutDisplay = document.getElementById("about-gallery-display");
+    const aboutThumbs = document.querySelectorAll(".gallery-thumbs .thumb");
+
+    aboutThumbs.forEach(thumb => {
+        thumb.addEventListener("click", () => {
+            if (aboutDisplay) {
+                aboutDisplay.src = thumb.src;
+            }
+            aboutThumbs.forEach(t => t.classList.remove("active"));
+            thumb.classList.add("active");
+        });
+    });
+
 });
+
