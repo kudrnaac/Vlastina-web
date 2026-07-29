@@ -1382,7 +1382,7 @@ h3 {
     }
 
     .nav-menu.open {
-        height: 360px;
+        height: auto;
         border-bottom-width: 1px;
     }
 
